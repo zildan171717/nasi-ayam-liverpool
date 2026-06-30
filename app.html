@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nasi Ayam Liverpool - Professional Web App</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..0,800;1,300..1,800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.7); }
+        }
+        .glow-button { animation: pulseGlow 2.5s infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-amber-400 selection:text-red-950">
+
+    <div id="slide-1" class="slide flex flex-col items-center justify-between min-h-screen p-6 md:p-12 text-center relative overflow-hidden bg-gradient-to-b from-red-900 via-red-800 to-amber-950 w-full">
+        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-red-500/20 rounded-full blur-3xl"></div>
+        
+        <div class="relative z-10 mt-4 backdrop-blur-md bg-white/10 px-6 py-2.5 text-amber-300 border border-white/20 text-xs md:text-sm font-extrabold tracking-widest rounded-full uppercase shadow-inner animate-fade-in">
+            <i class="fa-solid fa-utensils mr-2 text-amber-400"></i> Authentic Taste · Est. 2026
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center my-auto w-full max-w-2xl px-4">
+            <div class="w-44 h-44 md:w-56 md:h-56 bg-white rounded-full p-3 shadow-2xl flex items-center justify-center mt-12 mb-8 border-4 border-amber-400 overflow-hidden group hover:scale-105 transition-transform duration-300">
+                <img src="https://static.vecteezy.com/system/resources/previews/026/135/429/non_2x/liverpool-club-symbol-logo-premier-league-football-abstract-design-illustration-free-vector.jpg" 
+                alt="Liverpool FC Logo" class="w-[95%] h-[95%] object-contain mix-blend-multiply">
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black text-white tracking-wide uppercase drop-shadow-md">
+                Nasi Ayam <span class="text-amber-400 block text-6xl md:text-8xl font-black mt-2 tracking-tight">Liverpool</span>
+            </h1>
+            <div class="w-28 h-1.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent my-6 rounded-full"></div>
+            <p class="text-2xl md:text-4xl italic text-amber-100 font-semibold font-serif">"You'll Never Eat Alone"</p>
+            
+            <p class="text-xs md:text-sm text-white/70 font-bold tracking-widest max-w-md mt-4 mb-8 uppercase border-t border-white/10 pt-4">
+                Kelezatan Juara di Setiap Gigitan
+            </p>
+        </div>
+
+        <div class="relative z-10 w-full max-w-md mb-6 flex flex-col items-center gap-4 px-4">
+            <button onclick="nextSlide(2)" class="glow-button w-full py-4.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-red-950 text-xl font-black rounded-2xl shadow-xl active:scale-98 transition-all duration-300 cursor-pointer tracking-wider flex items-center justify-center gap-3 transform hover:-translate-y-0.5">
+                <i class="fa-solid fa-fire-burner text-xl"></i> PESAN SEKARANG
+            </button>
+            <div class="flex items-center gap-2 text-xs text-white/60 font-bold tracking-wide uppercase bg-black/20 px-5 py-2 rounded-full backdrop-blur-xs">
+                <i class="fa-regular fa-clock text-amber-400"></i> Buka Setiap Hari: 10.00 - 22.00 WIB
+            </div>
+        </div>
+    </div>
+
+    <div id="slide-2" class="slide hidden flex-col min-h-screen w-full bg-slate-50">
+        <header class="flex items-center justify-between p-5 md:px-12 border-b border-slate-200 bg-white sticky top-0 z-10 shadow-xs">
+            <div class="flex items-center gap-4">
+                <img src="https://static.vecteezy.com/system/resources/previews/026/135/429/non_2x/liverpool-club-symbol-logo-premier-league-football-abstract-design-illustration-free-vector.jpg" alt="LFC" class="w-12 h-12 object-contain mix-blend-multiply">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">Menu Utama</h2>
+                    <p class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider">Makanan Bergizi Juara</p>
+                </div>
+            </div>
+            <span class="bg-red-50 text-red-600 text-xs md:text-sm font-bold px-4 py-1.5 rounded-full shadow-inner"><i class="fa-solid fa-bowl-rice mr-1.5"></i> Makanan</span>
+        </header>
+        
+        <div class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="makanan-list"></div>
+        </div>
+        
+        <footer class="p-5 md:px-12 border-t border-slate-200 bg-white sticky bottom-0 shadow-[0_-10px_30px_rgba(0,0,0,0.03)] flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex justify-between md:justify-start items-center gap-6 text-sm text-slate-500 bg-slate-50 py-3 px-6 rounded-2xl w-full md:w-auto">
+                <span class="font-semibold">Total Item: <span id="total-qty-makanan" class="font-black text-slate-900 text-base">0</span></span>
+                <span class="w-px h-4 bg-slate-200 hidden md:inline"></span>
+                <span class="font-semibold">Subtotal: <span id="subtotal-makanan" class="font-black text-red-600 text-lg">Rp 0</span></span>
+            </div>
+            <button onclick="nextSlide(3)" class="w-full md:w-64 py-4 bg-slate-950 hover:bg-slate-800 text-white font-bold rounded-2xl cursor-pointer shadow-md transition-all active:scale-98 flex items-center justify-center gap-2 tracking-wide text-sm">
+                Lanjut ke Minuman <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+        </footer>
+    </div>
+
+    <div id="slide-3" class="slide hidden flex-col min-h-screen w-full bg-slate-50">
+        <header class="flex items-center justify-between p-5 md:px-12 border-b border-slate-200 bg-white sticky top-0 z-10 shadow-xs">
+            <button onclick="nextSlide(2)" class="text-slate-400 hover:text-slate-900 transition-colors cursor-pointer w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-lg"></i></button>
+            <div class="text-center">
+                <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">Menu Segar</h2>
+                <p class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider">Minuman Penyegar Lini Tengah</p>
+            </div>
+            <span class="bg-blue-50 text-blue-600 text-xs md:text-sm font-bold px-4 py-1.5 rounded-full shadow-inner"><i class="fa-solid fa-whiskey-glass mr-1.5"></i> Minuman</span>
+        </header>
+        
+        <div class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="minuman-list"></div>
+        </div>
+        
+        <footer class="p-5 md:px-12 border-t border-slate-200 bg-white sticky bottom-0 shadow-[0_-10px_30px_rgba(0,0,0,0.03)] flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex justify-between md:justify-start items-center gap-6 text-sm text-slate-500 bg-slate-50 py-3 px-6 rounded-2xl w-full md:w-auto">
+                <span class="font-semibold">Total Item: <span id="total-qty-minuman" class="font-black text-slate-900 text-base">0</span></span>
+                <span class="w-px h-4 bg-slate-200 hidden md:inline"></span>
+                <span class="font-semibold">Subtotal: <span id="subtotal-minuman" class="font-black text-red-600 text-lg">Rp 0</span></span>
+            </div>
+            <button onclick="nextSlide(4)" class="w-full md:w-64 py-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-2xl cursor-pointer shadow-md transition-all active:scale-98 flex items-center justify-center gap-2 tracking-wide text-sm">
+                Selesai & Pilih Meja <i class="fa-solid fa-chair text-xs"></i>
+            </button>
+        </footer>
+    </div>
+
+    <div id="slide-4" class="slide hidden flex-col min-h-screen w-full bg-slate-50">
+        <header class="flex items-center justify-between p-5 md:px-12 border-b border-slate-200 bg-white shadow-xs">
+            <button onclick="nextSlide(3)" class="text-slate-400 hover:text-slate-900 transition-colors cursor-pointer w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-lg"></i></button>
+            <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">Detail Informasi Pelanggan</h2>
+            <div class="w-10"></div>
+        </header>
+        
+        <div class="flex-1 flex items-center justify-center p-4 md:p-8 w-full">
+            <div class="bg-white p-6 md:p-10 rounded-[32px] border border-slate-200 shadow-xl max-w-md w-full space-y-6">
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Nama Lengkap</label>
+                    <div class="relative flex items-center">
+                        <i class="fa-regular fa-user absolute left-4 text-slate-400"></i>
+                        <input type="text" id="input-nama-pembeli" class="w-full pl-11 pr-4 py-3.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-red-500 rounded-xl font-semibold text-slate-800 placeholder-slate-400 outline-none transition-all text-sm" placeholder="Masukkan nama Anda...">
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Nomor Meja</label>
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-hashtag absolute left-4 text-slate-400"></i>
+                        <input type="number" id="input-meja" class="w-full pl-11 pr-4 py-3.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-red-500 rounded-xl font-semibold text-slate-800 placeholder-slate-400 outline-none transition-all text-sm" placeholder="Contoh: 07">
+                    </div>
+                </div>
+                
+                <div class="space-y-3">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider text-center mb-1">Pilih Area Meja</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="selectArea('Smoking')" id="area-smoking" class="border border-slate-200 rounded-2xl p-4 flex flex-col items-center bg-slate-50 hover:bg-slate-100 cursor-pointer transition-all duration-300">
+                            <div class="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-smoking text-red-500 text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700">Area Merokok</span>
+                        </div>
+                        <div onclick="selectArea('Non-Smoking')" id="area-non" class="border border-slate-200 rounded-2xl p-4 flex flex-col items-center bg-slate-50 hover:bg-slate-100 cursor-pointer transition-all duration-300">
+                            <div class="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-ban-smoking text-green-500 text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700">Bebas Rokok</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="generateStruk()" class="w-full mt-2 py-4 bg-red-600 hover:bg-red-700 text-white font-bold text-base rounded-2xl shadow-md cursor-pointer transition-all active:scale-98">
+                    Buat Struk Digital
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide-5" class="slide hidden flex-col min-h-screen w-full bg-slate-950 p-4 md:p-8 justify-center items-center">
+        <div class="max-w-md w-full flex flex-col gap-4">
+            <div class="bg-white rounded-[32px] shadow-2xl p-6 md:p-8 flex flex-col justify-center relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-amber-400 via-red-600 to-amber-500"></div>
+                
+                <div class="text-center border-b-2 border-dashed border-slate-200 pb-4 mb-4 mt-2">
+                    <img src="https://static.vecteezy.com/system/resources/previews/026/135/429/non_2x/liverpool-club-symbol-logo-premier-league-football-abstract-design-illustration-free-vector.jpg" 
+                         alt="LFC Logo" class="w-16 h-16 object-contain mx-auto mb-2 mix-blend-multiply">
+                    <h3 class="text-xl font-black text-slate-900 uppercase tracking-tight">Nasi Ayam Liverpool</h3>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">Digital Receipt</p>
+                </div>
+                
+                <div class="text-xs text-slate-500 space-y-2 mb-4 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                    <div class="flex justify-between"><span>Nama Pelanggan</span><span id="receipt-nama" class="font-bold text-slate-800">-</span></div>
+                    <div class="flex justify-between"><span>Nomor Meja</span><span id="receipt-meja" class="font-bold text-slate-800">-</span></div>
+                    <div class="flex justify-between"><span>Zona Area</span><span id="receipt-area" class="font-bold text-slate-700">-</span></div>
+                </div>
+                
+                <div class="border-b border-slate-100 pb-3 space-y-2 text-xs text-slate-600 max-h-48 overflow-y-auto" id="receipt-items"></div>
+                
+                <div class="flex justify-between items-center pt-4 mb-4 text-sm font-extrabold text-slate-900">
+                    <span>Total Bayar:</span>
+                    <span id="receipt-total" class="text-red-600 text-2xl font-black">Rp 0</span>
+                </div>
+                
+                <div class="text-center bg-slate-50 rounded-2xl p-4 border border-slate-100 flex flex-col items-center justify-center">
+                    <div class="bg-white p-2 rounded-xl shadow-xs border border-slate-200">
+                        <img id="receipt-qr" src="" alt="QR Validasi" class="w-28 h-28 mx-auto mix-blend-multiply">
+                    </div>
+                    <p id="receipt-time" class="text-[9px] text-slate-400 font-semibold tracking-wider mt-2.5">Waktu: -</p>
+                </div>
+            </div>
+            <button onclick="kirimPesananKeAdmin()" class="w-full py-4 bg-amber-400 hover:bg-amber-500 text-red-950 font-black rounded-2xl shadow-lg cursor-pointer text-sm tracking-wide transition-all active:scale-98">
+                Proses Pesanan <i class="fa-solid fa-paper-plane ml-2 text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="slide-6" class="slide hidden flex-col min-h-screen w-full bg-white justify-between">
+        <div class="h-6"></div>
+        <div class="flex flex-col items-center justify-center p-6 text-center my-auto max-w-md mx-auto">
+            <div class="w-48 h-48 bg-red-50 rounded-full flex items-center justify-center mb-8 relative">
+                <div class="absolute inset-0 bg-red-100 rounded-full animate-ping opacity-30"></div>
+                <img src="https://static.vecteezy.com/system/resources/previews/026/135/429/non_2x/liverpool-club-symbol-logo-premier-league-football-abstract-design-illustration-free-vector.jpg" 
+                     alt="LFC Logo" class="w-36 h-36 object-contain mix-blend-multiply">
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-slate-900 tracking-tight leading-snug">Pesanan Diproses!</h2>
+            <p class="text-sm text-slate-400 font-medium mt-3 max-w-xs">Mohon tunggu sebentar di meja Anda, koki juara kami sedang menyiapkan hidangan terbaik untukmu.</p>
+        </div>
+        
+        <nav class="border-t border-slate-100 p-5 flex justify-center gap-8 bg-slate-50 shadow-[0_-10px_30px_rgba(0,0,0,0.02)]">
+            <button onclick="openReviewModal()" class="flex flex-col items-center text-slate-500 hover:text-slate-900 gap-1.5 py-2 px-6 rounded-xl hover:bg-white shadow-xs transition-all cursor-pointer">
+                <i class="fa-regular fa-star text-xl" id="nav-review-icon"></i>
+                <span class="text-[10px] font-bold tracking-wide uppercase">Review</span>
+            </button>
+            <button onclick="resetApp()" class="flex flex-col items-center text-red-600 hover:text-red-700 gap-1.5 py-2 px-6 rounded-xl hover:bg-white shadow-xs transition-all cursor-pointer">
+                <i class="fa-solid fa-circle-plus text-xl"></i>
+                <span class="text-[10px] font-black tracking-wide uppercase">Order Lagi</span>
+            </button>
+        </nav>
+    </div>
+
+    <div id="review-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full rounded-[30px] p-6 shadow-2xl flex flex-col space-y-5 max-w-md transform transition-all">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-lg font-black text-slate-900">Berikan Ulasan</h3>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Suara Anda Adalah Motivasi Kami</p>
+                </div>
+                <button onclick="closeReviewModal()" class="text-slate-400 hover:text-slate-700 text-2xl w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer">&times;</button>
+            </div>
+            <div class="flex justify-center space-x-3 py-2 bg-slate-50 rounded-2xl border border-slate-100">
+                <i onclick="setRating(1)" class="fa-star fa-regular text-3xl text-slate-300 cursor-pointer star-btn transition-colors hover:text-amber-400"></i>
+                <i onclick="setRating(2)" class="fa-star fa-regular text-3xl text-slate-300 cursor-pointer star-btn transition-colors hover:text-amber-400"></i>
+                <i onclick="setRating(3)" class="fa-star fa-regular text-3xl text-slate-300 cursor-pointer star-btn transition-colors hover:text-amber-400"></i>
+                <i onclick="setRating(4)" class="fa-star fa-regular text-3xl text-slate-300 cursor-pointer star-btn transition-colors hover:text-amber-400"></i>
+                <i onclick="setRating(5)" class="fa-star fa-regular text-3xl text-slate-300 cursor-pointer star-btn transition-colors hover:text-amber-400"></i>
+            </div>
+            <textarea id="review-text" rows="3" class="w-full p-4 border border-slate-200 focus:border-red-500 rounded-2xl text-sm font-medium outline-none transition-colors" placeholder="Tulis masukan berharga Anda di sini..."></textarea>
+            <button onclick="submitReview()" class="w-full py-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-2xl shadow-md cursor-pointer text-sm">Kirim Ulasan</button>
+        </div>
+    </div>
+
+    <script>
+        const menuAwalDefault = {
+            1: { nama: 'Nasi Ayam Bakar "VVD"', kat: 'Makanan', harga: 12000, deskripsi: 'Bek kokoh rasa mantap dengan bumbu meresap dalam', tag: 'Best Seller', img: 'https://img.freepik.com/premium-photo/nasi-ayam-bakar-is-javanese-food-made-from-grilled-chicken-with-rice_581937-3970.jpg?w=740' },
+            2: { nama: 'Nasi Ayam Rempah "Mo Salah"', kat: 'Makanan', harga: 15000, deskripsi: 'Raja Mesir penuh cita rasa rempah timur tengah asli', tag: 'Pedas', img: 'https://images.deliveryhero.io/image/fd-my/LH/vf3q-listing.jpg' },
+            3: { nama: 'Nasi Ayam Penyet "Gakpo"', kat: 'Makanan', harga: 18000, deskripsi: 'Penyetan tajam dari sayap dilapisi sambal bawang super gurih', tag: 'Favorit', img: 'https://babe.com.my/wp-content/uploads/2025/04/nasi-ayam-penyet-recipe-smashed-fried-chicken-rice-1745379018.jpg' },
+            4: { nama: 'Nasi Ayam Madu Wirtz', kat: 'Makanan', harga: 20000, deskripsi: 'Ayam madu legit dengan bumbu spesial Wirtz, manisnya juara', tag: 'Baru', img: 'https://images.deliveryhero.io/image/fd-my/LH/sk4s-hero.jpg' },
+            5: { nama: 'Teh "Anfield"', kat: 'Minuman', harga: 3000, deskripsi: 'Segar bergemuruh mendinginkan dahaga', isHasVariant: true, img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&auto=format&fit=crop&q=80' },
+            6: { nama: 'Jeruk "Arne Slot"', kat: 'Minuman', harga: 5000, deskripsi: 'Racikan taktik vitamin C tinggi buah murni pilihan', isHasVariant: true, img: 'https://awsimages.detik.net.id/community/media/visual/2021/01/08/kocak-pesan-es-jeruk-hangat-pembeli-ini-langsung-bikin-penjual-emosi.jpeg?w=2736' },
+            7: { nama: 'Soda Gembira "Mas Endo"', kat: 'Minuman', harga: 8000, deskripsi: 'Soda Es Segar penyeimbang penenang suasana', isHasVariant: false, img: 'https://img-global.cpcdn.com/recipes/34e6f664586a882c/680x482cq70/es-soda-gembira-foto-resep-utama.jpg' }
+        };
+
+        let keranjang = {};
+        let selectedArea = '';
+        let varianMinumanTemp = {}; 
+        let globalTotalBayar = 0; 
+        let currentRating = 0;
+        
+        let namaMenuRef = JSON.parse(localStorage.getItem('lfc_menu_master')) || {...menuAwalDefault};
+        let statusStokMenu = JSON.parse(localStorage.getItem('lfc_menu_stock')) || {};
+
+        if(Object.keys(statusStokMenu).length === 0) {
+            Object.keys(namaMenuRef).forEach(id => statusStokMenu[id] = true);
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'lfc_menu_master' || e.key === 'lfc_menu_stock') {
+                namaMenuRef = JSON.parse(localStorage.getItem('lfc_menu_master')) || {...menuAwalDefault};
+                statusStokMenu = JSON.parse(localStorage.getItem('lfc_menu_stock')) || {};
+                
+                initMenu();
+
+                Object.keys(keranjang).forEach(key => {
+                    const id = parseInt(key.split('-')[1]);
+                    if (statusStokMenu[id] === false) delete keranjang[key];
+                });
+                updateGlobalSummary();
+            }
+        });
+
+        function initMenu() {
+            let htmlMakanan = "";
+            let htmlMinuman = "";
+
+            Object.keys(namaMenuRef).forEach(id => {
+                const item = namaMenuRef[id];
+                item.id = parseInt(id);
+
+                if (item.kat === 'Makanan') {
+                    htmlMakanan += createMakananCard(item);
+                } else {
+                    htmlMinuman += createMinumanCard(item);
+                }
+            });
+
+            document.getElementById('makanan-list').innerHTML = htmlMakanan || `<p class="p-4 text-xs italic text-slate-400">Belum ada menu makanan.</p>`;
+            document.getElementById('minuman-list').innerHTML = htmlMinuman || `<p class="p-4 text-xs italic text-slate-400">Belum ada menu minuman.</p>`;
+        }
+
+        const fallbackImgMakanan = "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500&auto=format&fit=crop&q=80";
+        const fallbackImgMinuman = "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&auto=format&fit=crop&q=80";
+
+        function createMakananCard(item) {
+            const isReady = statusStokMenu[item.id] !== false;
+            const currentQty = keranjang[`makanan-${item.id}`]?.qty || 0;
+            
+            const finalImg = item.img || fallbackImgMakanan;
+            const finalDesc = item.deskripsi || "Menu hidangan lezat racikan spesial Nasi Ayam Liverpool.";
+            
+            return `
+                <div class="flex items-center bg-white border border-slate-200/80 rounded-3xl p-4 shadow-xs relative overflow-hidden transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 ${!isReady ? 'bg-slate-100 grayscale opacity-60' : ''}">
+                    <div class="w-24 h-24 rounded-2xl overflow-hidden mr-4 bg-slate-100 shrink-0 shadow-inner">
+                        <img src="${finalImg}" alt="${item.nama}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 min-w-0 pr-20">
+                        ${!isReady ? `<span class="inline-block bg-slate-600 text-white text-[9px] font-black px-2 py-0.5 rounded-md mb-1 uppercase tracking-wider">SOLD OUT</span>` : (item.tag ? `<span class="inline-block bg-red-50 text-red-600 text-[9px] font-bold px-2 py-0.5 rounded-md mb-1 uppercase tracking-wider">${item.tag}</span>` : '')}
+                        <h4 class="text-base font-black text-slate-800 truncate tracking-wide">${item.nama}</h4>
+                        <p class="text-xs text-slate-400 line-clamp-2 mb-1.5 font-medium leading-tight">${finalDesc}</p>
+                        <p class="text-base font-black text-red-600">Rp ${item.harga.toLocaleString('id-ID')}</p>
+                    </div>
+                    <div class="absolute right-4 bottom-4 flex items-center bg-slate-50 border border-slate-200 rounded-full p-1 shadow-inner ${!isReady ? 'pointer-events-none opacity-30' : ''}">
+                        <button onclick="updateMakananQty(${item.id}, -1)" class="w-7 h-7 bg-white text-slate-600 rounded-full flex items-center justify-center font-bold text-xs cursor-pointer shadow-xs active:scale-90">-</button>
+                        <span id="qty-makanan-${item.id}" class="w-8 text-center text-xs font-black text-slate-800">${currentQty}</span>
+                        <button onclick="updateMakananQty(${item.id}, 1)" class="w-7 h-7 bg-red-600 text-white rounded-full flex items-center justify-center font-bold text-xs cursor-pointer shadow-xs active:scale-90">+</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createMinumanCard(item) {
+            const isReady = statusStokMenu[item.id] !== false;
+            if (!varianMinumanTemp[item.id]) varianMinumanTemp[item.id] = 'Es';
+            
+            let totalQtyTampilan = 0;
+            Object.keys(keranjang).forEach(k => {
+                if(k.startsWith(`minuman-${item.id}`)) totalQtyTampilan += keranjang[k].qty;
+            });
+
+            const finalImg = item.img || fallbackImgMinuman;
+            const finalDesc = item.deskripsi || "Kesegaran lini tengah pelepas dahaga juara.";
+            const hasVariant = item.isHasVariant !== false; 
+
+            const variantSelectorHtml = hasVariant ? `
+                <div class="flex space-x-1.5 my-1.5 ${!isReady ? 'pointer-events-none' : ''}">
+                    <button onclick="toggleVarian(${item.id}, 'Es')" id="btn-es-${item.id}" class="px-3 py-0.5 text-[10px] font-bold rounded-lg border transition-all ${varianMinumanTemp[item.id] === 'Es' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-400 border-slate-200'} cursor-pointer">Es</button>
+                    <button onclick="toggleVarian(${item.id}, 'Panas')" id="btn-panas-${item.id}" class="px-3 py-0.5 text-[10px] font-bold rounded-lg border transition-all ${varianMinumanTemp[item.id] === 'Panas' ? 'bg-orange-500 text-white border-orange-500' : 'bg-white text-slate-400 border-slate-200'} cursor-pointer">Panas</button>
+                </div>
+            ` : `
+                <div class="my-1.5"><span class="px-3 py-0.5 text-[9px] font-bold rounded-lg bg-blue-50 text-blue-600 uppercase tracking-wider">Pilihan: Es</span></div>
+            `;
+
+            return `
+                <div class="flex items-center bg-white border border-slate-200/80 rounded-3xl p-4 shadow-xs relative overflow-hidden transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 ${!isReady ? 'bg-slate-100 grayscale opacity-60' : ''}">
+                    <div class="w-24 h-24 rounded-2xl overflow-hidden mr-4 bg-slate-100 shrink-0 shadow-inner">
+                        <img src="${finalImg}" alt="${item.nama}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 min-w-0 pr-20">
+                        ${!isReady ? `<span class="inline-block bg-slate-600 text-white text-[9px] font-black px-2 py-0.5 rounded-md mb-1 uppercase tracking-wider">SOLD OUT</span>` : ''}
+                        <h4 class="text-base font-black text-slate-800 truncate tracking-wide">${item.nama}</h4>
+                        <p class="text-xs text-slate-400 line-clamp-1 mb-0.5 font-medium leading-tight">${finalDesc}</p>
+                        ${variantSelectorHtml}
+                        <p class="text-base font-black text-red-600">Rp ${item.harga.toLocaleString('id-ID')}</p>
+                    </div>
+                    <div class="absolute right-4 bottom-4 flex items-center bg-slate-50 border border-slate-200 rounded-full p-1 shadow-inner ${!isReady ? 'pointer-events-none opacity-30' : ''}">
+                        <button onclick="updateMinumanQty(${item.id}, -1)" class="w-7 h-7 bg-white text-slate-600 rounded-full flex items-center justify-center font-bold text-xs cursor-pointer shadow-xs active:scale-90">-</button>
+                        <span id="qty-minuman-${item.id}" class="w-8 text-center text-xs font-black text-slate-800">${totalQtyTampilan}</span>
+                        <button onclick="updateMinumanQty(${item.id}, 1)" class="w-7 h-7 bg-red-600 text-white rounded-full flex items-center justify-center font-bold text-xs cursor-pointer shadow-xs active:scale-90">+</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleVarian(id, varian) { varianMinumanTemp[id] = varian; initMenu(); }
+
+        function updateMakananQty(id, delta) {
+            if(statusStokMenu[id] === false) return;
+            const item = namaMenuRef[id];
+            const key = `makanan-${id}`;
+            if (!keranjang[key]) keranjang[key] = { ...item, qty: 0, type: 'makanan' };
+            keranjang[key].qty += delta;
+            if (keranjang[key].qty <= 0) delete keranjang[key];
+            document.getElementById(`qty-makanan-${id}`).innerText = keranjang[key]?.qty || 0;
+            updateGlobalSummary();
+        }
+
+        function updateMinumanQty(id, delta) {
+            if(statusStokMenu[id] === false) return;
+            const item = namaMenuRef[id];
+            
+            const hasVariant = item.isHasVariant !== false; 
+            const varian = hasVariant ? varianMinumanTemp[id] : 'Es';
+            
+            const key = `minuman-${id}-${varian}`;
+            if (!keranjang[key]) keranjang[key] = { ...item, nama: `${item.nama} (${varian})`, qty: 0, type: 'minuman' };
+            keranjang[key].qty += delta;
+            if (keranjang[key].qty <= 0) delete keranjang[key];
+            
+            let totalQtyTampilan = 0;
+            Object.keys(keranjang).forEach(k => {
+                if(k.startsWith(`minuman-${id}`)) totalQtyTampilan += keranjang[k].qty;
+            });
+            document.getElementById(`qty-minuman-${id}`).innerText = totalQtyTampilan;
+            updateGlobalSummary();
+        }
+
+        function updateGlobalSummary() {
+            let totalQtyMakanan = 0, totalQtyMinuman = 0, subtotalKumulatif = 0;
+            Object.values(keranjang).forEach(item => {
+                subtotalKumulatif += item.harga * item.qty;
+                if (item.type === 'makanan') totalQtyMakanan += item.qty;
+                else totalQtyMinuman += item.qty;
+            });
+            globalTotalBayar = subtotalKumulatif;
+            document.getElementById('total-qty-makanan').innerText = totalQtyMakanan;
+            document.getElementById('subtotal-makanan').innerText = `Rp ${subtotalKumulatif.toLocaleString('id-ID')}`;
+            document.getElementById('total-qty-minuman').innerText = totalQtyMinuman;
+            document.getElementById('subtotal-minuman').innerText = `Rp ${subtotalKumulatif.toLocaleString('id-ID')}`;
+        }
+
+        function nextSlide(slideNumber) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`slide-${slideNumber}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectArea(area) {
+            selectedArea = area;
+            document.getElementById('area-smoking').className = "border rounded-2xl p-4 flex flex-col items-center cursor-pointer transition-all duration-300 " + (area === 'Smoking' ? 'border-red-500 bg-red-50 text-red-700 font-bold scale-102' : 'border-slate-200 bg-slate-50 text-slate-700 opacity-60');
+            document.getElementById('area-non').className = "border rounded-2xl p-4 flex flex-col items-center cursor-pointer transition-all duration-300 " + (area === 'Non-Smoking' ? 'border-green-500 bg-green-50 text-green-700 font-bold scale-102' : 'border-slate-200 bg-slate-50 text-slate-700 opacity-60');
+        }
+
+        function generateStruk() {
+            const nama = document.getElementById('input-nama-pembeli').value.trim();
+            const meja = document.getElementById('input-meja').value.trim();
+            
+            if(!nama || !meja || !selectedArea) {
+                alert("Mohon lengkapi Data Nama, Nomor Meja, dan Pilihan Area Anda.");
+                return;
+            }
+            if(globalTotalBayar <= 0) {
+                alert("Keranjang belanja Anda masih kosong!");
+                nextSlide(2);
+                return;
+            }
+
+            document.getElementById('receipt-nama').innerText = nama;
+            document.getElementById('receipt-meja').innerText = `#${meja}`;
+            document.getElementById('receipt-area').innerText = selectedArea;
+
+            const itemsContainer = document.getElementById('receipt-items');
+            itemsContainer.innerHTML = Object.values(keranjang).map(item => `
+                <div class="flex justify-between items-center py-1">
+                    <div>
+                        <span class="font-bold text-slate-800">${item.nama}</span>
+                        <div class="text-[10px] text-slate-400">Rp ${item.harga.toLocaleString('id-ID')} x ${item.qty}</div>
+                    </div>
+                    <span class="font-black text-slate-700">Rp ${(item.harga * item.qty).toLocaleString('id-ID')}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('receipt-total').innerText = `Rp ${globalTotalBayar.toLocaleString('id-ID')}`;
+            
+            const waktuSkrg = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+            document.getElementById('receipt-time').innerText = `Waktu: Hari Ini, ${waktuSkrg}`;
+            
+            document.getElementById('receipt-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=LFC-${nama}-${meja}`;
+            
+            nextSlide(5);
+        }
+
+        function kirimPesananKeAdmin() {
+            const nama = document.getElementById('input-nama-pembeli').value.trim();
+            const meja = document.getElementById('input-meja').value.trim();
+            const waktuSkrg = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+            const rincianString = Object.values(keranjang).map(i => `${i.nama} (x${i.qty})`).join(', ');
+
+            const notaBaru = {
+                id: "LFC" + Date.now(),
+                nama: nama,
+                meja: meja,
+                area: selectedArea,
+                rincian: rincianString,
+                total: globalTotalBayar,
+                status: "Waiting Payment",
+                waktu: waktuSkrg
+            };
+
+            let databasePesananToko = JSON.parse(localStorage.getItem('lfc_orders')) || [];
+            databasePesananToko.push(notaBaru);
+            localStorage.setItem('lfc_orders', JSON.stringify(databasePesananToko));
+
+            nextSlide(6);
+        }
+
+        function openReviewModal() { document.getElementById('review-modal').classList.remove('hidden'); }
+        function closeReviewModal() { document.getElementById('review-modal').classList.add('hidden'); }
+
+        function setRating(rating) {
+            currentRating = rating;
+            const stars = document.querySelectorAll('.star-btn');
+            stars.forEach((star, index) => {
+                if(index < rating) {
+                    star.className = "fa-star fa-solid text-3xl text-amber-400 cursor-pointer star-btn transition-colors";
+                } else {
+                    star.className = "fa-star fa-regular text-3xl text-slate-300 cursor-pointer star-btn transition-colors hover:text-amber-400";
+                }
+            });
+        }
+
+        function submitReview() {
+            if(currentRating === 0) { alert("Pilih bintang rating terlebih dahulu."); return; }
+            alert("Terima kasih atas ulasan berharga Anda! Rating " + currentRating + " bintang telah tersimpan.");
+            closeReviewModal();
+            document.getElementById('nav-review-icon').className = "fa-solid fa-star text-xl text-amber-500 animate-bounce";
+        }
+
+        function resetApp() {
+            keranjang = {};
+            selectedArea = '';
+            globalTotalBayar = 0;
+            currentRating = 0;
+            document.getElementById('input-nama-pembeli').value = '';
+            document.getElementById('input-meja').value = '';
+            document.getElementById('nav-review-icon').className = "fa-regular fa-star text-xl";
+            
+            document.getElementById('area-smoking').className = "border border-slate-200 rounded-2xl p-4 flex flex-col items-center bg-slate-50 hover:bg-slate-100 cursor-pointer transition-all duration-300";
+            document.getElementById('area-non').className = "border border-slate-200 rounded-2xl p-4 flex flex-col items-center bg-slate-50 hover:bg-slate-100 cursor-pointer transition-all duration-300";
+            
+            updateGlobalSummary();
+            initMenu();
+            nextSlide(1);
+        }
+
+        initMenu();
+    </script>
+</body>
+</html>
